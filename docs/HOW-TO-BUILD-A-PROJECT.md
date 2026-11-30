@@ -31,7 +31,10 @@ These are the durable habits. Internalize them; the phases below just apply them
 6. **Give the agent concrete environment facts** (versions, ports, hosts, model names)
    instead of abstract requirements. → CLAUDE.md `Environment Facts`
 7. **Debug systematically:** reproduce → isolate a minimal case → one change at a time →
-   fix the root cause, not the symptom. → [`diagnose`](../.claude/skills/diagnose/SKILL.md)
+   fix the root cause, not the symptom. Never let a fix be proposed before the cause is
+   confirmed. → [`debug-and-fix`](../.claude/skills/debug-and-fix/SKILL.md) for the
+   investigation; [`diagnose`](../.claude/skills/diagnose/SKILL.md) when you cannot
+   reproduce it yet.
 8. **You stay the pilot.** You own goals, architecture, taste, and persistence. The
    agent accelerates; it does not decide.
 
@@ -128,8 +131,11 @@ Drive each plan phase through [`do-work`](../.claude/skills/do-work/SKILL.md):
 map → implement (this phase only) → your build command → your test command → fix → repeat
 ```
 
-Run and test after **every** meaningful change so a failure maps to one change. When a
-bug is hard or flaky, escalate to [`diagnose`](../.claude/skills/diagnose/SKILL.md).
+Run and test after **every** meaningful change so a failure maps to one change. When a bug
+survives ~20 minutes, escalate by what you are missing: no reliable repro →
+[`diagnose`](../.claude/skills/diagnose/SKILL.md) to build a feedback loop; repro but no
+understanding, or a fix that already missed →
+[`debug-and-fix`](../.claude/skills/debug-and-fix/SKILL.md).
 Do not let the agent implement a large multi-part feature in one unreviewed pass.
 
 **Tests are a contract, not a by-product.** For behaviour that matters, approve a

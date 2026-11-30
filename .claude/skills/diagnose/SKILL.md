@@ -8,6 +8,8 @@ description: Disciplined diagnosis loop for hard bugs and performance regression
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
 > **Scope:** Use this skill for hard bugs — flaky, not reproducible, or performance regressions needing bisection. For straightforward errors and test failures, the `debugger` subagent handles those faster.
+>
+> **Complement:** this skill is about **manufacturing a fast deterministic signal** when you don't have one. Once the loop exists but the cause is still unknown — or a fix attempt has already failed — the investigation discipline is the `debug-and-fix` skill: evidence ledger, 30 named strategies, and a hard rule against proposing a fix before the root cause is confirmed. Build the loop here, work it there.
 
 When exploring the codebase, use the project's domain glossary to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
@@ -100,6 +102,8 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 If you cannot state the prediction, the hypothesis is a vibe — discard or sharpen it.
 
 **Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it — proceed with your ranking if the user is AFK.
+
+**If all 3–5 hypotheses die and you have no new ones, the loop has done its job and the investigation hasn't.** Switch to `debug-and-fix` — its strategies 13–23 (follow the data, question everything, experiment, build your own tools) are a toolbox for exactly this state, and its evidence ledger stops you re-testing what you already ruled out. Keep running this loop as the signal while you work there.
 
 ## Phase 4 — Instrument
 

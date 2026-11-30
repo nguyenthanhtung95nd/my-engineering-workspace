@@ -70,6 +70,27 @@ for mocking, `Result<T>` failures instead of exceptions, the xUnit version the p
 already uses), the workspace convention wins and the skill adapts. Skill rulebooks fill
 gaps; they do not override project rules.
 
+### Debugging — which tool when
+
+| Need | Use |
+|------|-----|
+| Routine error, stack trace, or failing test — cause is likely obvious (daily inner loop) | **debugger** subagent |
+| Quick root-cause write-up for a production issue | `/debug` |
+| The cause is *not* obvious, a fix attempt already failed, or you're about to guess | `debug-and-fix` |
+| Flaky, flat-out non-reproducible, or needs bisection / a built feedback loop | `diagnose` |
+| Slow endpoint, N+1, memory — the symptom is performance | **performance-analyzer** or `/perf` |
+
+`debug-and-fix` and `diagnose` are complements, not rivals. `diagnose` is about **manufacturing
+a fast deterministic signal** when you don't have one. `debug-and-fix` is the **investigation
+discipline** applied once you can trigger the bug — 30 named strategies and a hard rule against
+proposing a fix before the root cause is confirmed. On a hard bug, use `diagnose` to build the
+repro loop, then `debug-and-fix` to work it.
+
+**Precedence.** `debug-and-fix` is deliberately language- and platform-agnostic — it governs
+*investigation method* only, never how code is written. All .NET code it leads you to write still
+follows the workspace rules: `Result<T>`, `CancellationToken` propagation, xUnit with NSubstitute
+/ Moq, `IDateTimeProvider` over `DateTime.Now`.
+
 ---
 
 ## Architecture Reference
@@ -125,6 +146,7 @@ gaps; they do not override project rules.
 | `scratchpad` | Persistent working memory for a non-trivial change; also holds Recovery workflow |
 | `do-work` | Implement feature or fix — build/test loop |
 | `ship-feature` | Pre-PR orchestrator — runs all 4 review steps |
+| `debug-and-fix` | Systematic bug investigation — Reproduce → Probe → Examine → Fix, 30 strategies, evidence discipline (facts vs. hypotheses vs. confirmed root cause) |
 | `diagnose` | Hard or flaky bugs — 6-phase feedback loop |
 | `improve-codebase-architecture` | Find deepening opportunities post-feature |
 | `build-prototype` | Throwaway prototype to answer a design question — UI (wireframe or multi-variant) or logic/state |

@@ -18,7 +18,8 @@
 | `/code-review BUGS` | Identify logic errors and edge cases |
 | `/perf` | Performance test targets and bottleneck analysis |
 | `/debug` | Root cause analysis when a test fails unexpectedly |
-| `diagnose` | Hard or flaky test failures — structured feedback loop to find the root cause |
+| `diagnose` | Flaky test failures — raises the reproduction rate until the failure is debuggable |
+| `debug-and-fix` | A defect that came back after being "fixed" — forbids closing it on a cause that was never confirmed. **Whoever debugged it never closes it; that verification is yours** |
 | `automate-e2e-self-testing` | **Frontend UI only** — set up or audit a Playwright self-testing E2E loop with local guardrails so the agent verifies its own UI before review |
 
 ---

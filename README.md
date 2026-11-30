@@ -85,6 +85,7 @@ claude-mastery/
     ├── skills/                          ← Pipeline + auto-invoked workflows
     │   ├── grill-me/                    ← Interview: one question at a time
     │   ├── grill-with-docs/             ← Grill + shared language (CONTEXT.md) + ADRs
+    │   ├── debug-and-fix/               ← Investigation discipline: Reproduce → Probe → Examine → Fix, 30 strategies, evidence ledger
     │   ├── diagnose/                    ← Hard/flaky bugs: feedback loop → hypothesise → fix
     │   ├── improve-codebase-architecture/ ← Deepening opportunities → HTML report
     │   ├── write-a-prd/                 ← Structured PRD → prd/{feature}-prd.md
@@ -315,7 +316,8 @@ DEV    → prd-to-plan: 6 phases (skeleton → repository → service → routin
          do-work: implement phase by phase, build/test loop each phase
          /migrate: schema safety review before applying to RDS
          /code-review: Critical — GET by ID missing is_active filter
-         diagnose: for hard or flaky bugs that cannot be reproduced with /debug alone
+         diagnose: for bugs that cannot be reproduced — builds the feedback loop first
+         debug-and-fix: once reproducible but the cause is still unknown, or a fix missed
          See: docs/roles/dev-developer.md
 
 QA     → generate-manual-test: manual test matrix from the story AC, open questions back to BA
@@ -562,8 +564,12 @@ During the day — build:
   agents/ self-delegate as needed
   you focus on business logic and domain decisions
 
-Hard or flaky bug:
-  diagnose    ← structured 6-phase loop: build feedback loop → reproduce → hypothesise → fix
+Hit a bug — escalate by cost, never start at the top:
+  debugger agent    ← default. Most bugs die here, in under 20 minutes.
+  ↓ still stuck after ~20 min — ask which one you are missing:
+  diagnose          ← missing a REPRO. Builds a fast deterministic feedback loop.
+  debug-and-fix     ← missing UNDERSTANDING. Evidence ledger + 30 strategies.
+                      Mandatory once a fix attempt has already failed.
 
 End of day — pre-commit:
   /code-review                  ← always (bugs + performance)
@@ -617,7 +623,9 @@ Or run individually:
 | Joining a new codebase | `/onboard` |
 | Resume an interrupted session | `scratchpad` (Recovery section) |
 | Build shared domain language + ADRs | `grill-with-docs` |
-| Hard or flaky bug | `diagnose` |
+| Any error, stack trace, or failing test — cause likely obvious | `debugger` agent auto-invokes |
+| Cause is NOT obvious, a fix attempt already failed, or you're about to guess | `debug-and-fix` |
+| Flaky, non-reproducible, or needs bisection — no repro to work with yet | `diagnose` (then `debug-and-fix`) |
 | Find architecture improvement opportunities | `improve-codebase-architecture` |
 | Write technical documentation | `write-tech-docs` |
 | Learn a course / book / mindset and retain it | `self-learning` |

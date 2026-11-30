@@ -16,7 +16,8 @@
 | `integration-testing-aspnetcore` | **ASP.NET Core** — endpoint tests via `WebApplicationFactory` + Testcontainers; keeps authorization real behind a test auth handler |
 | `/code-review BUGS,SECURITY` | Final gate before raising a PR |
 | `/debug` | Root cause analysis when something breaks |
-| `diagnose` | Hard or flaky bugs — structured feedback loop, reproduce, hypothesise, fix |
+| `debug-and-fix` | Cause not obvious, or a fix attempt already missed — evidence ledger (facts vs. hypotheses), 30 strategies, no fix before the root cause is confirmed |
+| `diagnose` | No reliable repro — flaky, non-deterministic, or needs bisection. Builds the feedback loop, then hand off to `debug-and-fix` |
 | `/migrate` | Validate schema changes before applying |
 | `authorization` | Implement access decisions that carry their reason — and test both permit and deny |
 | `improve-codebase-architecture` | Find deepening opportunities after a feature ships |
@@ -45,10 +46,19 @@
 4. /code-review     → Before PR
 ```
 
-For hard or flaky bugs (not reproducible, non-deterministic):
+When the bug does not die in the first 20 minutes, escalate by what you are missing:
 
 ```
-diagnose  → structured 6-phase loop: build feedback loop → reproduce → hypothesise → fix
+Missing a REPRO (flaky, non-deterministic, only on CI or prod):
+  diagnose       → 6-phase loop: build feedback loop → reproduce → hypothesise → fix
+                   Hand off to debug-and-fix once the loop is deterministic.
+
+Missing UNDERSTANDING (reproducible, cause still unknown — or a fix already missed):
+  debug-and-fix  → Reproduce → Probe → Examine → Fix. Evidence ledger labels every
+                   statement FACT / HYPOTHESIS / RULED OUT / ROOT CAUSE, and no fix
+                   is allowed until the root-cause gate passes.
+                   Exit gate: regression test at a correct seam + all [DEBUG-] probes
+                   removed + someone other than you confirms it.
 ```
 
 ### Quick Task (no PRD needed)
